@@ -1,0 +1,30 @@
+type SwapHub_DepositETH {
+  id: ID!
+  user: String!
+  amount: BigInt!
+  timestamp: BigInt!
+}
+
+type SwapHub_DepositToken {
+  id: ID!
+  user: String!
+  amount: BigInt!
+  timestamp: BigInt!
+}
+
+type SwapHub_SwapETHForToken {
+  id: ID!
+  user: String!
+  ethIn: BigInt!
+  tokenOut: BigInt!
+  timestamp: BigInt!
+}
+
+type SwapHub_SwapTokenForETH {
+  id: ID!
+  user: String!
+  tokenIn: BigInt!
+  ethOut: BigInt!
+  timestamp: BigInt!
+}
+

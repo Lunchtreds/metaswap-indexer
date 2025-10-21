@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=./node_modules/envio/evm.schema.json
+name: metaswap-indexer
+networks:
+- id: 10143
+  start_block: 0
+  contracts:
+  - name: SwapHub
+    address:
+    - 0x6b82E2F27f30D03CCCB7a904A882aeC1Fd17C072
+    handler: src/EventHandlers.ts
+    events:
+    - event: DepositETH(address indexed user, uint256 amount, uint256 timestamp)
+    - event: DepositToken(address indexed user, uint256 amount, uint256 timestamp)
+    - event: SwapETHForToken(address indexed user, uint256 ethIn, uint256 tokenOut, uint256 timestamp)
+    - event: SwapTokenForETH(address indexed user, uint256 tokenIn, uint256 ethOut, uint256 timestamp)
+unordered_multichain_mode: true
+preload_handlers: true
